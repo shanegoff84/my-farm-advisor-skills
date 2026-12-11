@@ -1,0 +1,211 @@
+{
+  "grower": "ia-demo-grower",
+  "n_fields": 10,
+  "top_n": 3,
+  "baseline_top3": [
+    {
+      "field_id": "osm-1360316095",
+      "priority": 100.0,
+      "rank": 1
+    },
+    {
+      "field_id": "osm-1360337998",
+      "priority": 67.09,
+      "rank": 2
+    },
+    {
+      "field_id": "osm-1360316039",
+      "priority": 57.55,
+      "rank": 3
+    }
+  ],
+  "soil_weight_scenarios": [
+    {
+      "scenario": "baseline",
+      "weights": {
+        "organic_matter": 0.4,
+        "available_water": 0.2,
+        "ph": 0.15,
+        "cec": 0.15,
+        "drainage": 0.1
+      },
+      "spearman": 1.0,
+      "top3_overlap": 3,
+      "top3_retained": [
+        "osm-1360316039",
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 0
+    },
+    {
+      "scenario": "equal",
+      "weights": {
+        "organic_matter": 0.2,
+        "available_water": 0.2,
+        "ph": 0.2,
+        "cec": 0.2,
+        "drainage": 0.2
+      },
+      "spearman": 0.9515,
+      "top3_overlap": 3,
+      "top3_retained": [
+        "osm-1360316039",
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 2
+    },
+    {
+      "scenario": "organic_heavy",
+      "weights": {
+        "organic_matter": 0.6,
+        "available_water": 0.15,
+        "ph": 0.1,
+        "cec": 0.1,
+        "drainage": 0.05
+      },
+      "spearman": 0.9879,
+      "top3_overlap": 3,
+      "top3_retained": [
+        "osm-1360316039",
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 1
+    },
+    {
+      "scenario": "water_heavy",
+      "weights": {
+        "organic_matter": 0.25,
+        "available_water": 0.45,
+        "ph": 0.1,
+        "cec": 0.1,
+        "drainage": 0.1
+      },
+      "spearman": 0.9636,
+      "top3_overlap": 3,
+      "top3_retained": [
+        "osm-1360316039",
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 2
+    },
+    {
+      "scenario": "ph_cec_heavy",
+      "weights": {
+        "organic_matter": 0.25,
+        "available_water": 0.15,
+        "ph": 0.25,
+        "cec": 0.25,
+        "drainage": 0.1
+      },
+      "spearman": 0.9879,
+      "top3_overlap": 3,
+      "top3_retained": [
+        "osm-1360316039",
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 1
+    }
+  ],
+  "priority_weight_scenarios": [
+    {
+      "scenario": "baseline",
+      "soil_weight": 0.5,
+      "vigor_weight": 0.5,
+      "spearman": 1.0,
+      "top3_overlap": 3,
+      "top3_retained": [
+        "osm-1360316039",
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 0
+    },
+    {
+      "scenario": "soil_heavy",
+      "soil_weight": 0.7,
+      "vigor_weight": 0.3,
+      "spearman": 0.8182,
+      "top3_overlap": 3,
+      "top3_retained": [
+        "osm-1360316039",
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 3
+    },
+    {
+      "scenario": "vigor_heavy",
+      "soil_weight": 0.3,
+      "vigor_weight": 0.7,
+      "spearman": 0.9273,
+      "top3_overlap": 2,
+      "top3_retained": [
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 2
+    },
+    {
+      "scenario": "soil_only",
+      "soil_weight": 1.0,
+      "vigor_weight": 0.0,
+      "spearman": 0.0,
+      "top3_overlap": 1,
+      "top3_retained": [
+        "osm-1360316039"
+      ],
+      "max_rank_shift": 9
+    },
+    {
+      "scenario": "vigor_only",
+      "soil_weight": 0.0,
+      "vigor_weight": 1.0,
+      "spearman": 0.9273,
+      "top3_overlap": 2,
+      "top3_retained": [
+        "osm-1360316095",
+        "osm-1360337998"
+      ],
+      "max_rank_shift": 2
+    }
+  ],
+  "monte_carlo": {
+    "draws": 500,
+    "seed": 42,
+    "soil_noise_sd": 2.0,
+    "vigor_noise_sd": 3.0,
+    "top3_exact_retention": 0.612,
+    "top3_frequency": {
+      "osm-1360316039": 0.698,
+      "osm-1360316041": 0.0,
+      "osm-1360316095": 1.0,
+      "osm-1360326383": 0.158,
+      "osm-1360326386": 0.09,
+      "osm-1360330526": 0.132,
+      "osm-1360336640": 0.0,
+      "osm-1360336650": 0.004,
+      "osm-1360337998": 0.91,
+      "osm-1360394843": 0.008
+    },
+    "spearman_mean": 0.917,
+    "spearman_min": 0.6848,
+    "max_rank_shift_p95": 4
+  },
+  "jackknife_vigor": {
+    "draws": 10,
+    "top3_union": [
+      "osm-1360316039",
+      "osm-1360316095",
+      "osm-1360337998"
+    ],
+    "top3_retention_mean": 0.9,
+    "mean_spearman": 0.9867,
+    "min_spearman": 0.9667,
+    "max_rank_shift": 2
+  }
+}

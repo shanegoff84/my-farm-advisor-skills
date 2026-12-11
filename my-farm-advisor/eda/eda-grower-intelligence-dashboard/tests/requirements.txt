@@ -1,0 +1,7 @@
+# Test-only dependencies for the grower intelligence dashboard.
+#
+# The dashboard itself needs the runtime virtualenv, which already provides
+# pandas, numpy, geopandas, shapely and plotly.  Install these on top:
+#
+#   "$DATA_PIPELINE_DATA_ROOT/data-pipeline/.venv/bin/python" -m pip install -r tests/requirements.txt
+pytest>=8
