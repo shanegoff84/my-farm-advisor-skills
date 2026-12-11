@@ -77,7 +77,10 @@ ${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/assignment-4/
 ├── ia-demo-grower-manifest.json
 ├── il-demo-grower-dashboard.html
 ├── ...
-└── ne-demo-grower-manifest.json
+├── ne-demo-grower-manifest.json
+└── sensitivity/
+    ├── ia-demo-grower-sensitivity.json
+    └── ia-demo-grower-sensitivity.png
 ```
 
 ## Dependencies
@@ -128,6 +131,26 @@ under `growers/` and writes `index.html`.
 
 Full formulas and thresholds are in [GUIDE.md](GUIDE.md).
 
+## Sensitivity and stability
+
+`scripts/sensitivity_analysis.py` asks how much the ranking depends on the
+chosen weights and on one field's NDVI value. For the Iowa grower:
+
+| Check | Result |
+|---|---|
+| Soil-component weights (equal, organic-heavy, water-heavy, pH/CEC-heavy) | Spearman ρ 0.95–0.99 vs baseline; top three unchanged |
+| Balanced priority weights (70/30 and 30/70) | ρ 0.82–0.93; top-three overlaps 2–3 of 3 |
+| Single-signal extremes (soil only, vigor only) | ρ 0.00 and 0.93 — both signals matter, so neither alone is used |
+| Monte Carlo input noise (±2 soil, ±3 vigor points; 500 draws) | top field in the top three in 100 % of draws; exact top-three set retained in 61 % |
+| Leave-one-field-out NDVI re-standardisation | ρ 0.97–0.99; top-three union unchanged; max rank shift 2 |
+
+The same script runs for Illinois and Nebraska; their balanced scenarios are
+ρ 0.94 and 0.96, with the same max rank shift of 2. The evidence is a
+**sensitivity check, not a second scorer**: the shipped ranking still uses the
+documented 50/50 blend.
+
+![Sensitivity and stability evidence](examples/assignment-4/output/ia-demo-grower-sensitivity.png)
+
 ## Known data limitations
 
 - NASA POWER is a gridded product, not an on-farm rain gauge.
@@ -157,4 +180,5 @@ Full formulas and thresholds are in [GUIDE.md](GUIDE.md).
 | `AGENTS.md` | local edit and validation rules |
 | `src/grower_dashboard.py` | loaders, metrics, figures, HTML |
 | `scripts/run_grower_dashboard.py` | CLI runner |
+| `scripts/sensitivity_analysis.py` | weight, noise and jackknife stability checks |
 | `examples/assignment-4/output/` | committed Iowa example |

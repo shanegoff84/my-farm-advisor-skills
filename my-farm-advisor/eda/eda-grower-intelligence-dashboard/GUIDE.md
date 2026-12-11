@@ -168,7 +168,33 @@ cd my-farm-advisor/eda/eda-grower-intelligence-dashboard
   --out /tmp/opencode/grower-dashboard --no-variability
 ```
 
-## Outputs
+## Sensitivity and stability
+
+`scripts/sensitivity_analysis.py` produces a JSON summary and a two-panel PNG
+that test whether the ranking survives reasonable changes:
+
+- **Soil-component weights:** baseline, equal, organic-heavy, water-heavy and
+  pH/CEC-heavy.
+- **Soil-vs-vigor priority weights:** baseline (50/50), soil-heavy (70/30),
+  vigor-heavy (30/70), soil-only and vigor-only.
+- **Monte Carlo input noise:** 500 draws with ±2 points of soil noise and ±3
+  points of vigor noise; reports exact top-three retention and per-field
+  membership frequency.
+- **Leave-one-field-out NDVI re-standardisation:** re-derives the crop-adjusted
+  vigor with each field removed and measures rank movement.
+
+For each scenario it reports Spearman ρ against the baseline ranking, the
+top-three overlap and the maximum rank shift. The script writes:
+
+```text
+${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/assignment-4/sensitivity/
+├── <grower>-sensitivity.json
+└── <grower>-sensitivity.png
+```
+
+The shipped dashboard is unchanged; this is evidence, not a second scorer.
+
+## Outputs 
 
 ```text
 ${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/assignment-4/
