@@ -197,6 +197,7 @@ documented 50/50 blend.
 | `GUIDE.md` | formulas, thresholds, figure inventory |
 | `SUPPLEMENTARY_DASHBOARD_INFO.md` | panel-by-panel reading guide |
 | `AI_USAGE.md` | how AI was used |
+| `REPORT.md` | assignment report and requirement checklist |
 | `AGENTS.md` | local edit and validation rules |
 | `src/grower_dashboard.py` | loaders, metrics, figures, HTML |
 | `scripts/run_grower_dashboard.py` | CLI runner |

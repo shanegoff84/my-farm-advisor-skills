@@ -24,6 +24,8 @@ into a scouting-priority ranking.
 
 - Read [README.md](README.md) for the assignment-4 result, output paths, rerun
   commands, dependencies and known limitations.
+- Read [REPORT.md](REPORT.md) for the assignment write-up and requirement
+  checklist.
 - Read [GUIDE.md](GUIDE.md) for the metric formulas, thresholds, discovery
   contract and figure inventory.
 - Read [SUPPLEMENTARY_DASHBOARD_INFO.md](SUPPLEMENTARY_DASHBOARD_INFO.md) for a
