@@ -557,6 +557,14 @@ and CDL crop-year data on one growing-season axis. The featured result is field
 `osm-1360316095` · 2023 · Corn in Kossuth County, Iowa:
 [`dashboard`](my-farm-advisor/eda/eda-field-season-dashboard/examples/assignment-3/output/osm-1360316095_2023_corn_season_dashboard.png).
 
+**Grower intelligence dashboard (Assignment 4).**
+[`eda/eda-grower-intelligence-dashboard/`](my-farm-advisor/eda/eda-grower-intelligence-dashboard/README.md)
+is a reusable grower-level Plotly dashboard that ranks every field by scouting
+priority from soil condition, crop-adjusted canopy vigor, within-field NDVI
+variability and farm-grid weather. The featured Iowa grower is 10 fields and
+1,212.5 acres:
+[`dashboard`](my-farm-advisor/eda/eda-grower-intelligence-dashboard/examples/assignment-4/output/ia-demo-grower-dashboard.png).
+
 ### 🌱 My Farm Breeding Trial Management
 
 | Area | Examples of work |

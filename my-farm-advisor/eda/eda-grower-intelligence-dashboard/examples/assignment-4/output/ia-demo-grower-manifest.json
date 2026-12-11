@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-11T16:18:34Z",
+  "grower": "ia-demo-grower",
+  "display_name": "ia-demo-grower",
+  "farms": [
+    {
+      "farm_slug": "iowa-demo-farm",
+      "display_name": "Iowa Demo Farm"
+    }
+  ],
+  "n_fields": 10,
+  "total_acres": 1212.55,
+  "metrics": {
+    "soil_health": "0-100 weighted index: 40 % organic matter, 20 % plant-available water (0-100 cm), 15 % pH suitability, 15 % cation-exchange capacity, 10 % drainage condition.",
+    "canopy_vigor": "Crop-adjusted canopy index: field mean NDVI is z-scored against other fields in the same grower growing the same crop, then mapped to 50 + 15 z and clipped to 0-100.",
+    "scouting_priority": "0-100 concern score: 50 % soil vulnerability (100 - soil health) and 50 % canopy-vigor gap (100 - canopy vigor), then rescaled to the grower's observed range. 100 means look here first; the ordering and the 50/50 weights are unchanged by the rescaling.",
+    "ndvi_cv_pct": "Coefficient of variation of valid NDVI pixels inside the field boundary in the latest annual composite. Higher means a more uneven canopy."
+  },
+  "soil_weights": {
+    "organic_matter": 0.4,
+    "available_water": 0.2,
+    "ph": 0.15,
+    "cec": 0.15,
+    "drainage": 0.1
+  },
+  "benchmarks": {
+    "organic_matter_pct": [
+      0.0,
+      5.0
+    ],
+    "available_water_in": [
+      3.0,
+      9.0
+    ],
+    "cec": [
+      5.0,
+      30.0
+    ]
+  },
+  "ph_optimum": [
+    6.0,
+    7.0
+  ],
+  "sources": {
+    "boundaries": [
+      "growers/ia-demo-grower/farms/iowa-demo-farm/boundary/field_boundaries.geojson"
+    ],
+    "soil": [
+      "growers/ia-demo-grower/farms/iowa-demo-farm/derived/tables/iowa_fields_soil.csv"
+    ],
+    "weather": [
+      "growers/ia-demo-grower/farms/iowa-demo-farm/derived/tables/iowa_weather_2021_2025.csv"
+    ],
+    "cdl": [
+      "growers/ia-demo-grower/farms/iowa-demo-farm/derived/tables/*2025_cdl.csv"
+    ],
+    "rotation": [
+      "growers/ia-demo-grower/farms/iowa-demo-farm/derived/tables/iowa_crop_rotation.csv"
+    ],
+    "ndvi": [
+      "growers/ia-demo-grower/farms/iowa-demo-farm/fields/*/derived/summaries/ndvi_card_summary.json"
+    ]
+  },
+  "warnings": [
+    "2 unique NASA POWER grid points were averaged for farm-level weather"
+  ],
+  "outputs": {
+    "dashboard": "ia-demo-grower-dashboard.html",
+    "field_intelligence": "ia-demo-grower-field-intelligence.csv",
+    "monthly_weather": "ia-demo-grower-monthly-weather.csv",
+    "seasonal_weather": "ia-demo-grower-seasonal-weather.csv"
+  }
+}

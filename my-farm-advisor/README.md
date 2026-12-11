@@ -297,6 +297,15 @@ committed dashboard is
 [`examples/assignment-3/output/osm-1360316095_2023_corn_season_dashboard.png`](eda/eda-field-season-dashboard/examples/assignment-3/output/osm-1360316095_2023_corn_season_dashboard.png).
 The same command generated all five available years for the field.
 
+**Grower intelligence dashboard (Assignment 4).**
+[`eda/eda-grower-intelligence-dashboard/`](eda/eda-grower-intelligence-dashboard/README.md)
+is a runnable grower-level Plotly dashboard that ranks every field by scouting
+priority from SSURGO soil condition, crop-adjusted NDVI canopy vigor,
+within-field NDVI variability and farm-grid NASA POWER weather. It builds one
+self-contained HTML page per grower and a cross-grower `index.html`. The
+featured Iowa grower has 10 fields and 1,212.5 acres; the committed dashboard is
+[`examples/assignment-4/output/ia-demo-grower-dashboard.png`](eda/eda-grower-intelligence-dashboard/examples/assignment-4/output/ia-demo-grower-dashboard.png).
+
 ## Typical Workflow
 
 ```mermaid
