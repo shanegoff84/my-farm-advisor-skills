@@ -118,6 +118,26 @@ cd my-farm-advisor/eda/eda-grower-intelligence-dashboard
 `--grower` can be repeated. Without it the runner builds every grower found
 under `growers/` and writes `index.html`.
 
+## Tests
+
+The `tests/` suite covers scoring, SSURGO horizon re-aggregation, discovery and
+map labels, plus runtime integration checks that are skipped when the runtime
+tree is absent. Install the test-only dependency into the runtime virtualenv,
+then run pytest from this folder:
+
+```bash
+export DATA_PIPELINE_DATA_ROOT=~/my-farm-advisor-runtime
+cd my-farm-advisor/eda/eda-grower-intelligence-dashboard
+
+"$DATA_PIPELINE_DATA_ROOT/data-pipeline/.venv/bin/python" \
+  -m pip install -r tests/requirements.txt
+"$DATA_PIPELINE_DATA_ROOT/data-pipeline/.venv/bin/python" -m pytest tests -q
+```
+
+The integration test compares `scouting_priority` and `priority_raw` against the
+committed Iowa example CSV, so it fails if a scoring refactor silently changes
+the ranking.
+
 ## Metrics
 
 - **Soil Health Score (0–100):** 40 % organic matter, 20 % plant-available water
@@ -181,4 +201,5 @@ documented 50/50 blend.
 | `src/grower_dashboard.py` | loaders, metrics, figures, HTML |
 | `scripts/run_grower_dashboard.py` | CLI runner |
 | `scripts/sensitivity_analysis.py` | weight, noise and jackknife stability checks |
+| `tests/` | pytest suite (scoring, soil, discovery, runtime integration) |
 | `examples/assignment-4/output/` | committed Iowa example |

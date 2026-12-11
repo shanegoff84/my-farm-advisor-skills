@@ -82,8 +82,19 @@ Then run the repository validator from the repo root:
 ./scripts/validate.sh
 ```
 
+The pytest suite covers scoring, SSURGO re-aggregation, discovery and runtime
+integration. Install the test-only dependency into the runtime virtualenv once,
+then run it from this folder:
+
+```bash
+"$DATA_PIPELINE_DATA_ROOT/data-pipeline/.venv/bin/python" \
+  -m pip install -r tests/requirements.txt
+"$DATA_PIPELINE_DATA_ROOT/data-pipeline/.venv/bin/python" -m pytest tests -q
+```
+
 ## Dependencies
 
 The runtime virtualenv must include `pandas`, `numpy`, `geopandas`, `shapely`,
 `pyproj`, `rasterio` and `plotly`. `plotly` is listed in
-`../../data-pipeline/requirements.txt`.
+`../../data-pipeline/requirements.txt`. `pytest` is test-only and listed in
+`tests/requirements.txt`.

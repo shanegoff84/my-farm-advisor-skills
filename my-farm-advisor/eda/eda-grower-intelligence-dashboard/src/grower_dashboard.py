@@ -368,24 +368,31 @@ def recompute_soil_metrics(horizons: pd.DataFrame) -> pd.DataFrame:
             if valid.any()
             else float("nan")
         )
-        class_weights = (
-            group.loc[scores.notna()]
-            .assign(_score=scores[scores.notna()])
-            .groupby("drainagecl")["top_weight"]
-            .sum()
-            .sort_values(ascending=False)
-        )
-        top["drainage_class"] = (
-            str(class_weights.index[0]).strip() if len(class_weights) else ""
-        )
+        if "drainagecl" in group.columns and scores.notna().any():
+            class_weights = (
+                group.loc[scores.notna(), ["drainagecl", "top_weight"]]
+                .groupby("drainagecl")["top_weight"]
+                .sum()
+                .sort_values(ascending=False)
+            )
+            top["drainage_class"] = (
+                str(class_weights.index[0]).strip() if len(class_weights) else ""
+            )
+        else:
+            top["drainage_class"] = ""
 
-        soil_weights = (
-            group.dropna(subset=["compname"])
-            .groupby("compname")["top_weight"]
-            .sum()
-            .sort_values(ascending=False)
-        )
-        top["dominant_soil"] = str(soil_weights.index[0]) if len(soil_weights) else ""
+        if "compname" in group.columns:
+            soil_weights = (
+                group.dropna(subset=["compname", "top_weight"])
+                .groupby("compname")["top_weight"]
+                .sum()
+                .sort_values(ascending=False)
+            )
+            top["dominant_soil"] = (
+                str(soil_weights.index[0]) if len(soil_weights) else ""
+            )
+        else:
+            top["dominant_soil"] = ""
         top["soil_horizons"] = int(len(group))
         rows.append(top)
 
@@ -519,6 +526,33 @@ def score_canopy(df: pd.DataFrame) -> pd.DataFrame:
         out["canopy_z"] = out[z_columns].mean(axis=1, skipna=True)
     out["canopy_vigor"] = (50.0 + 15.0 * out["canopy_z"]).clip(0.0, 100.0)
     out["ndvi_mean"] = out[["ndvi_corn", "ndvi_soybean"]].mean(axis=1, skipna=True)
+    return out
+
+
+def score_priority(df: pd.DataFrame, soil_weight: float = 0.5) -> pd.DataFrame:
+    """Add soil vulnerability, vigor gap, raw and rescaled priority.
+
+    ``priority_raw`` blends the two gaps with ``soil_weight`` and
+    ``1 - soil_weight``.  It is then rescaled to the grower's observed range so
+    100 means "walk this field first" and 0 means "lowest concern here".  The
+    rescaling is monotonic, so it changes the labels but not the ordering.
+    """
+    out = df.copy()
+    vigor_weight = 1.0 - soil_weight
+    out["soil_vulnerability"] = 100.0 - out["soil_health"]
+    out["vigor_gap"] = 100.0 - out["canopy_vigor"]
+    out["priority_raw"] = (
+        soil_weight * out["soil_vulnerability"] + vigor_weight * out["vigor_gap"]
+    )
+    raw = out["priority_raw"]
+    span = raw.max() - raw.min()
+    if math.isfinite(span) and span > 0:
+        out["scouting_priority"] = (raw - raw.min()) / span * 100.0
+    else:
+        out["scouting_priority"] = 50.0
+    out["priority_rank"] = (
+        out["scouting_priority"].rank(ascending=False, method="min").astype("Int64")
+    )
     return out
 
 
@@ -834,23 +868,10 @@ def load_grower(
         table["ndvi_pixels"] = 0
 
     table = score_canopy(table)
-    table["soil_vulnerability"] = 100.0 - table["soil_health"]
-    table["vigor_gap"] = 100.0 - table["canopy_vigor"]
-    # Raw concern combines the two gaps equally.  It is then rescaled to the
-    # grower's observed range so 100 means "walk this field first" and 0 means
-    # "lowest concern here".  The weights and the ordering are unchanged.
-    table["priority_raw"] = (
-        0.5 * table["soil_vulnerability"] + 0.5 * table["vigor_gap"]
-    )
-    raw = table["priority_raw"]
-    span = raw.max() - raw.min()
-    if math.isfinite(span) and span > 0:
-        table["scouting_priority"] = (raw - raw.min()) / span * 100.0
-    else:
-        table["scouting_priority"] = 50.0
-    table["priority_rank"] = (
-        table["scouting_priority"].rank(ascending=False, method="min").astype("Int64")
-    )
+    # Raw concern combines the two gaps, then rescales to the grower's observed
+    # range so 100 means "walk this field first" and 0 means "lowest concern
+    # here".  The weights and the ordering are unchanged by the rescaling.
+    table = score_priority(table)
 
     # Follow-up flags: descriptive, not prescriptive.
     soil_q25 = table["soil_health"].quantile(0.25)
